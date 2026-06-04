@@ -1,0 +1,17 @@
+[project]
+name = "genai-ops-mvp"
+version = "0.1.0"
+description = "Classroom MVP demonstrating modules 9-13 of the GenAI Ops curriculum"
+requires-python = ">=3.11"
+
+[tool.pyright]
+include = ["app", "ui", "tests"]
+extraPaths = ["."]
+pythonVersion = "3.11"
+reportMissingImports = "warning"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

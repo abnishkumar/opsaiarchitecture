@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    image: genai-ops-mvp:local
+    env_file: .env
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 10s
+      retries: 5
+  ui:
+    image: python:3.11-slim
+    working_dir: /srv
+    volumes: [".:/srv"]
+    env_file: .env
+    environment:
+      API_BASE_URL: http://api:8000
+    command: bash -c "pip install -q -r requirements.txt && streamlit run ui/streamlit_app.py --server.port 8501 --server.address 0.0.0.0"
+    ports: ["8501:8501"]
+    depends_on: [api]

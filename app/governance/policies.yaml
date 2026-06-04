@@ -1,0 +1,39 @@
+# ============================================================
+#  API governance / policy rulebase
+#  Hot-reload via:  POST /admin/policies/reload  (admin key)
+# ============================================================
+
+- name: limit-input-length
+  enabled: true
+  match: {endpoint: /rag}
+  action: block
+  rules:
+    - type: max_input_chars
+      params: {n: 2000}
+
+- name: forbidden-topics
+  enabled: true
+  match: {endpoint: /rag}
+  action: block
+  rules:
+    - type: forbidden_substring
+      params:
+        values:
+          - "credit card dump"
+          - "bypass authentication"
+          - "exploit cve"
+
+- name: redact-pii-on-ingest
+  enabled: true
+  match: {endpoint: /ingest}
+  action: redact
+  rules:
+    - type: block_pii
+
+- name: admin-only-reset
+  enabled: true
+  match: {endpoint: /admin/reset}
+  action: block
+  rules:
+    - type: required_role
+      params: {values: [admin]}

@@ -1,0 +1,21 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: ${{ secrets.AWS_REGION_PRIMARY }}
+      CLUSTER: genai-ops-mvp-primary
+      SERVICE: genai-ops-mvp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Rollback ECS to previous task-def revision
+        run: bash scripts/rollback.sh "$CLUSTER" "$SERVICE"
