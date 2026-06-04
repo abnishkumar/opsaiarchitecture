@@ -1,6 +1,6 @@
 # GenAI Ops MVP — Classroom Edition
 
-A **small but complete** RAG application that demonstrates every topic from Modules 9–13:
+A **small but complete** RAG application that demonstrates every topic :
 CI/CD, IaC (Terraform), scaling (throttling / concurrency / queue / multi-region / failover / cache),
 security (prompt injection / PII / auth / governance), observability, and multi-agent design.
 
