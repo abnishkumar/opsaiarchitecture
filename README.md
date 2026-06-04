@@ -1,4 +1,4 @@
-# GenAI Ops MVP — Classroom Edition
+# GenAI Ops MVP
 
 A **small but complete** RAG application that demonstrates every topic :
 CI/CD, IaC (Terraform), scaling (throttling / concurrency / queue / multi-region / failover / cache),
