@@ -100,4 +100,4 @@ Or push to `main` — GitHub Actions does the same via `.github/workflows/cd.yml
 ## 6. What each module maps to
 
 See `docs/module_map.md` for the topic → file crosswalk, and `docs/runbook.md`
-for the classroom demo script (step-by-step: what to click and what to expect).
+for the demo script (step-by-step: what to click and what to expect).
